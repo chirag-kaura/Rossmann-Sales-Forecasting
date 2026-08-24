@@ -1,0 +1,10 @@
+Finding_ID,Team,Finding,Evidence,Business_Impact,Modeling_Impact,Confidence,Next_Action
+F01,Hemanth,Zero sales correspond entirely to closed stores (Open=0),99.9% of 0-sales days have Open=0,Store operations dictate zero revenue.,Force Sales=0 when Open=0.,High,Implement rule in prediction
+F02,Hemanth,Customers feature is missing in Test set,0 columns named Customers in test.csv,Cannot rely on foot traffic for forecasting.,Drop Customers from feature pipeline.,High,Drop feature
+F03,Hemanth,Promo=1 is associated with significant sales uplift,Average sales are much higher when Promo=1,Promotions drive volume.,Promo is a key feature.,High,Validate with SHAP on day 4
+F04,Hemanth,StoreType b outperforms others,StoreType b has highest mean sales,Format b is lucrative.,One-hot encode StoreType.,High,Analyze assortment distribution in b
+F05,Lagnajita,Weekly seasonality is dominant (Monday peak),"Mondays have highest avg sales, Sundays lowest",Staffing needs peak early week.,Include DayOfWeek feature.,High,Create cyclical features for DayOfWeek
+F06,Lagnajita,Yearly seasonality peaks in December,Heatmaps show extreme spikes in Dec,Holiday season drives annual revenue.,Include Month feature.,High,"Create ""Days to Christmas"" feature"
+F07,Lagnajita,"High Autocorrelation at Lags 7, 14, 21, 28",ACF plot spikes every 7 days,Past week sales predict next week.,Create Store-grouped lags.,High,Implement grouped shift features
+F08,Gopi,Inter-store variance is extremely high,Top stores sell >4x bottom stores,Global rules fail on local stores.,Encode Store ID properly.,High,Evaluate Target Encoding for Store
+F09,Chirag,Baseline 3 (Store+DoW) outperforms other baselines,RMSPE drops from 69% to 44%,Capturing baseline store behavior is crucial.,Baseline to beat is 44.6%.,High,Use as benchmark for XGBoost
